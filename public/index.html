@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free EAA accessibility check for Shopify stores</title>
+<meta name="description" content="Scan your Shopify store's home, product and cart pages for WCAG 2.2 AA problems in about a minute. Free, no install.">
+<style>
+  :root {
+    --bg: #f6f4ef; --card: #ffffff; --ink: #1b1d1f; --muted: #555b61; --line: #dcd8cf;
+    --accent: #1f5f4a; --accent-ink: #ffffff; --focus: #c2410c;
+    --critical: #9b1c1c; --serious: #b45309; --moderate: #1e4f8a; --minor: #555b61;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 16px; background: var(--card); padding: 8px 12px; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 80px; }
+  h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.12; margin: 0 0 16px; letter-spacing: -0.02em; }
+  .lede { color: var(--muted); font-size: 19px; margin: 0 0 28px; }
+  form.scan { display: flex; gap: 8px; flex-wrap: wrap; }
+  label.visually-hidden, .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  input[type=text], input[type=email] { flex: 1 1 260px; padding: 14px 16px; font: inherit; border: 2px solid var(--ink); border-radius: 8px; background: var(--card); color: var(--ink); }
+  button { padding: 14px 22px; font: inherit; font-weight: 600; border: 0; border-radius: 8px; background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+  button[disabled] { opacity: .6; cursor: progress; }
+  .fine { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 40px 0 0; padding: 0; list-style: none; }
+  .facts li { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; font-size: 15px; }
+  .facts strong { display: block; font-size: 16px; margin-bottom: 4px; }
+  #status { margin: 24px 0 0; font-weight: 600; }
+  .error { color: var(--critical); }
+  #report { margin-top: 32px; }
+  .totals { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 20px; padding: 0; list-style: none; }
+  .totals li { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 15px; }
+  .totals b { font-size: 20px; margin-right: 4px; }
+  .issue { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--minor); border-radius: 10px; padding: 16px 18px; margin: 0 0 12px; }
+  .issue.critical { border-left-color: var(--critical); } .issue.serious { border-left-color: var(--serious); } .issue.moderate { border-left-color: var(--moderate); }
+  .issue h3 { margin: 0 0 6px; font-size: 18px; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin-right: 8px; }
+  .critical .tag { color: var(--critical); } .serious .tag { color: var(--serious); } .moderate .tag { color: var(--moderate); } .minor .tag { color: var(--minor); }
+  .issue p { margin: 6px 0; }
+  details { margin-top: 8px; font-size: 14px; }
+  code { font: 13px/1.4 ui-monospace, Menlo, monospace; background: #f0ede6; padding: 2px 4px; border-radius: 4px; word-break: break-all; }
+  .gate { background: var(--ink); color: #f6f4ef; border-radius: 12px; padding: 22px; margin: 20px 0; }
+  .gate h3 { margin: 0 0 8px; } .gate p { margin: 0 0 14px; color: #d8d4cb; }
+  .gate input[type=email] { border-color: #f6f4ef; }
+  .gate label.check { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0 0; font-size: 15px; color: #f6f4ef; }
+  .gate input[type=checkbox] { width: 20px; height: 20px; margin-top: 2px; }
+  .gate button { background: #f6f4ef; color: var(--ink); }
+  .honest { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; margin-top: 28px; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #151618; --card: #1e2023; --ink: #eceae5; --muted: #a9adb2; --line: #34373b; --accent: #7fd1b1; --accent-ink: #10231c; --focus: #fb923c; --critical: #f19999; --serious: #f2b46a; --moderate: #93b9ec; --minor: #a9adb2; }
+    :root:not([data-theme="light"]) code { background: #2a2d31; }
+    :root:not([data-theme="light"]) .gate { background: #2a2d31; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#url">Skip to the scanner</a>
+<main>
+  <h1>Is your Shopify store ready for the European Accessibility Act?</h1>
+  <p class="lede">Check your home, product and cart pages against WCAG 2.2 AA in about a minute. Free, no app to install, no account.</p>
+
+  <form class="scan" id="scanForm" novalidate>
+    <label class="visually-hidden" for="url">Your store address</label>
+    <input type="text" id="url" name="url" placeholder="yourstore.com" autocomplete="url" inputmode="url" required>
+    <button type="submit" id="scanBtn">Check my store</button>
+  </form>
+  <p class="fine">We open your public pages like a normal visitor. Nothing is changed in your store.</p>
+
+  <p id="status" role="status" aria-live="polite"></p>
+  <section id="report" aria-live="polite" hidden></section>
+
+  <ul class="facts" id="facts">
+    <li><strong>The law is in force</strong>Since 28 June 2025 online shops selling to EU consumers must meet accessibility requirements.</li>
+    <li><strong>Enforcement has started</strong>First fines in Czechia, court action in France, warning letters to shops in Germany.</li>
+    <li><strong>Widgets aren't enough</strong>An accessibility toolbar doesn't fix the problems in your theme's code.</li>
+  </ul>
+
+  <p class="honest">Automated checks find a part of accessibility problems, not all of them. This scan is a starting point, not a legal certificate.</p>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const status = $('#status'), report = $('#report');
+let scanId = null;
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function issueHtml(i) {
+  const ex = i.examples.map(e => `<li>${esc(e.page)}: <code>${esc(e.html)}</code></li>`).join('');
+  return `<article class="issue ${esc(i.impact)}">
+    <h3><span class="tag">${esc(i.impact)}</span>${esc(i.help)}</h3>
+    <p>${i.count} element${i.count === 1 ? '' : 's'} on: ${esc([...new Set(i.pages)].join(', '))}</p>
+    ${i.note ? `<p>${esc(i.note)}</p>` : ''}
+    <details><summary>Examples and how to fix</summary><ul>${ex}</ul>
+      <p><a href="${esc(i.helpUrl)}" target="_blank" rel="noopener">How to fix this (opens in new tab)</a></p></details>
+  </article>`;
+}
+
+function render(r) {
+  const t = r.totals;
+  const total = t.critical + t.serious + t.moderate + t.minor;
+  const notShopify = r.isShopify ? '' : '<p class="fine">This doesn\'t look like a Shopify store, so only the home page was checked.</p>';
+  let html = `<h2>${total ? `We found ${total} problem${total === 1 ? '' : 's'} of ${r.issueTypes} kinds` : 'No automated problems found'}</h2>
+    <p class="fine">Pages checked: ${r.pages.map(p => esc(p.label) + (p.error ? ' (could not open)' : '')).join(', ')}</p>${notShopify}
+    <ul class="totals">${['critical','serious','moderate','minor'].map(k => `<li><b>${t[k] || 0}</b>${k}</li>`).join('')}</ul>
+    ${r.issues.map(issueHtml).join('')}`;
+  if (r.locked > 0) {
+    html += `<form class="gate" id="gate" novalidate>
+      <h3>${r.locked} more kind${r.locked === 1 ? '' : 's'} of problem found</h3>
+      <p>Enter your email to see the full report. We'll also tell you when we can fix these in your theme automatically.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <label class="visually-hidden" for="email">Email</label>
+        <input type="email" id="email" required autocomplete="email" placeholder="you@yourstore.com">
+        <button type="submit">Show full report</button>
+      </div>
+      <label class="check"><input type="checkbox" id="wantsFixes"> I'd pay for an app that fixes these in my theme and re-checks every week (around €29/month).</label>
+      <p class="error" id="gateErr" role="alert"></p>
+    </form>`;
+  }
+  report.innerHTML = html;
+  report.hidden = false;
+  const gate = $('#gate');
+  if (gate) gate.addEventListener('submit', unlock);
+}
+
+async function post(url, body) {
+  const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const data = await res.json().catch(() => ({ error: 'Something went wrong.' }));
+  if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+  return data;
+}
+
+$('#scanForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const url = $('#url').value.trim();
+  if (!url) { status.textContent = 'Please enter your store address.'; status.className = 'error'; $('#url').focus(); return; }
+  $('#scanBtn').disabled = true; report.hidden = true;
+  status.className = ''; status.textContent = 'Checking your store. This takes about a minute…';
+  try {
+    const r = await post('/api/scan', { url });
+    scanId = r.id; status.textContent = 'Done.'; render(r); $('#facts').hidden = true;
+    report.querySelector('h2').setAttribute('tabindex', '-1'); report.querySelector('h2').focus();
+  } catch (err) { status.className = 'error'; status.textContent = err.message; }
+  finally { $('#scanBtn').disabled = false; }
+});
+
+async function unlock(e) {
+  e.preventDefault();
+  const email = $('#email').value.trim();
+  try {
+    const r = await post('/api/unlock', { id: scanId, email, wantsFixes: $('#wantsFixes').checked });
+    render(r); status.textContent = 'Full report unlocked.';
+  } catch (err) { $('#gateErr').textContent = err.message; }
+}
+</script>
+</body>
+</html>
