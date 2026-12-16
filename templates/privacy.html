@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy notice</title>
+<style>
+  :root { --bg: #f6f4ef; --ink: #1b1d1f; --muted: #555b61; --accent: #1f5f4a; --focus: #c2410c; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #151618; --ink: #eceae5; --muted: #a9adb2; --accent: #7fd1b1; --focus: #fb923c; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 16px 80px; }
+  a { color: var(--accent); } :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  h1 { font-size: 32px; margin: 16px 0; } h2 { font-size: 20px; margin-top: 32px; }
+  .muted { color: var(--muted); font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <a href="/">← Back to the scanner</a>
+  <h1>Privacy notice</h1>
+  <p class="muted">Last updated: {{UPDATED}}</p>
+
+  <h2>Who is responsible</h2>
+  <p>This scanner is run by {{NAME}}. For any question about your data, or to have it deleted, write to <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>.</p>
+
+  <h2>What we collect and why</h2>
+  <ul>
+    <li><strong>The store address you scan and the scan results.</strong> We need them to run the check and show you the report. We keep a log of scans to understand how the tool is used.</li>
+    <li><strong>Your email address</strong>, only if you enter it to see the full report, and your answer to the "I'd pay for an app" question. We use them to show you the full report and to tell you, at most a few times, when a tool that fixes these problems is available. Legal basis: your consent (GDPR Art. 6(1)(a)). You can withdraw it at any time by writing to us.</li>
+    <li><strong>Your IP address</strong>, held only in memory for up to one hour to limit how many scans one visitor can run. It is not stored.</li>
+  </ul>
+  <p>We do not use cookies, analytics or advertising trackers, and we do not sell or share your data.</p>
+
+  <h2>How long we keep it</h2>
+  <p>Emails are kept until you ask us to delete them or for at most 12 months after you entered them. Scan logs are kept for at most 12 months.</p>
+
+  <h2>Where it is stored</h2>
+  <p>The site is hosted by Railway Corporation. Data may be processed outside the EU, under the safeguards that Railway provides for such transfers.</p>
+
+  <h2>Your rights</h2>
+  <p>You can ask to see, correct or delete your data, to restrict or object to its use, and to get a copy of it. Write to <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>. You also have the right to complain to your data protection authority; in Slovenia this is the Information Commissioner (Informacijski pooblaščenec).</p>
+
+  <h2>About the scan</h2>
+  <p>The scanner opens public pages of the address you enter, like a normal visitor. It does not log in, change anything, or collect your customers' data. Its results are automated checks, not a legal certificate of compliance.</p>
+</main>
+</body>
+</html>

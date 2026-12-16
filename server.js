@@ -17,6 +17,16 @@ const app = express();
 app.use(express.json({ limit: '10kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Privacy notice, filled in from environment variables so personal details stay out of the code.
+const privacyTemplate = fs.readFileSync(path.join(__dirname, 'templates', 'privacy.html'), 'utf8');
+const escHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+app.get('/privacy', (req, res) => {
+  res.type('html').send(privacyTemplate
+    .replaceAll('{{NAME}}', escHtml(process.env.CONTROLLER_NAME || 'the operator of this site'))
+    .replaceAll('{{EMAIL}}', escHtml(process.env.CONTACT_EMAIL || 'privacy@example.com'))
+    .replaceAll('{{UPDATED}}', '16 December 2026'));
+});
+
 let browser;
 const results = new Map();      // scanId -> full report (in memory; fine for a validation MVP)
 const ipHits = new Map();
